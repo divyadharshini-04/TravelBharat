@@ -1,0 +1,472 @@
+/* ==========================================================================
+   DESTINATION GRID COMPONENT
+   Faithfully matching the Bali tourism reference screenshot:
+   - Clean white background section
+   - Left-column: "What's Inside" + "Journey to where dreams meet reality"
+   - Right-column: Poetic state soul narrative
+   - 3-column rounded image cards (border-radius: 24px)
+   - Frosted glass bottom bar with place name, location & circular arrow
+   - Centered progress indicator bar
+   ========================================================================== */
+
+.explore-state-section {
+  background-color: var(--bg-page);
+  padding: var(--space-section) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Split Header */
+.explore-header-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+.whats-inside-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-hover);
+  margin-bottom: 8px;
+}
+
+.journey-heading {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--secondary);
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.state-soul-narrative {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  margin: 0;
+  max-width: 520px;
+}
+
+/* Destination Cards Grid (3 Columns) */
+.destination-cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+/* Individual Destination Tile Card */
+.destination-tile-card {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  border-radius: var(--radius-card, 18px);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.25s ease;
+}
+
+.destination-tile-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(217, 183, 126, 0.7);
+}
+
+.tile-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.destination-tile-card:hover .tile-card-img {
+  transform: scale(1.08);
+}
+
+/* Top Category Tag */
+.tile-category-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  z-index: 2;
+}
+
+/* Bottom Card Overlay Bar */
+.tile-glass-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(20, 40, 61, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 183, 126, 0.26);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.destination-tile-card:hover .tile-glass-bar {
+  background: rgba(20, 40, 61, 0.96);
+  border-color: rgba(217, 183, 126, 0.55);
+}
+
+.tile-info-block {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tile-dest-name {
+  font-size: 1.12rem;
+  font-weight: 750;
+  color: #FFFFFF;
+  margin: 0 0 3px 0;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-dest-district {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-pin-icon {
+  color: var(--sand-gold);
+  flex-shrink: 0;
+}
+
+/* Bottom Right Circular Action Button */
+.tile-action-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  margin-left: 10px;
+  transition: all 0.25s ease;
+}
+
+.destination-tile-card:hover .tile-action-circle {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: translateX(2px) scale(1.05);
+}
+
+.tile-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(230, 91, 50, 0.35);
+}
+
+.tile-explore-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(200, 71, 33, 0.45);
+}
+
+.modal-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(230, 91, 50, 0.35);
+}
+
+.modal-explore-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(200, 71, 33, 0.45);
+}
+
+/* Slider Progress Bar (from Bali Screenshot) */
+.grid-slider-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.slider-bar-active {
+  width: 48px;
+  height: 4px;
+  background: #0F2239;
+  border-radius: 4px;
+}
+
+.slider-bar-inactive {
+  width: 24px;
+  height: 4px;
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Destination Modal
+   -------------------------------------------------------------------------- */
+.dest-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.75);
+  backdrop-filter: blur(10px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dest-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg, 12px);
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.08);
+}
+
+.modal-media-wrap {
+  position: relative;
+  height: 280px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.modal-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3, 7, 18, 0.85) 0%, transparent 60%);
+}
+
+.modal-media-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  right: 24px;
+  color: #FFFFFF;
+}
+
+.modal-category-pill {
+  display: inline-block;
+  background: var(--primary, #E85B24);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 4px 0;
+}
+
+.modal-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.modal-body-content {
+  padding: 24px;
+}
+
+.modal-description {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 20px 0;
+}
+
+.modal-subheading {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  margin-bottom: 10px;
+}
+
+.modal-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.modal-best-season {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #0F766E;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.modal-action-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-wishlist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-wishlist-btn:hover {
+  border-color: #EF4444;
+  color: #EF4444;
+}
+
+.modal-wishlist-btn.saved {
+  border-color: #EF4444;
+  color: #EF4444;
+  background: #FEF2F2;
+}
+
+.modal-plan-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+}
+
+@media (max-width: 960px) {
+  .explore-header-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .destination-cards-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .destination-cards-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

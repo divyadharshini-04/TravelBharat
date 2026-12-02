@@ -1,0 +1,537 @@
+/* ==========================================================================
+   TravelBharat Destination Hero Section Styles
+   3D Perspective Destination Image Carousel with Cinematic Cloud Background
+   Matches Reference: media_1795581737628_01fa2fc1.jpg
+   - Large prominent center portrait card with bold white title and tagline
+   - 3D perspective rotated side cards with scale and depth
+   - Cinematic slowly moving clouds in dark charcoal & slate tones
+   - Compact navbar alignment with zero unwanted gaps
+   ========================================================================== */
+
+/* 1. Main Hero Container */
+.destination-hero-3d-section {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - var(--header-height, 102px));
+  min-height: 500px;
+  max-height: 860px;
+  overflow: hidden;
+  background-color: #0b0d14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. Full-screen Cinematic Moving Cloud Background */
+.destination-cinematic-bg-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0b0d14;
+}
+
+/* Base Mountain Silhouette Landscape Layer */
+.cloud-mountain-base-layer {
+  position: absolute;
+  inset: 0;
+  background: url('/images/clouds/mountain-atmosphere-base.jpg') center bottom / cover no-repeat;
+  opacity: 0.95;
+  filter: saturate(1.15) brightness(0.85);
+  z-index: 1;
+}
+
+/* Subtle Active Destination Horizon Tint Cross-Fade */
+.destination-ambient-tint {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center center;
+  filter: blur(50px) brightness(0.3) saturate(1.3);
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.4, 0.0, 0.2, 1);
+  will-change: opacity;
+  mix-blend-mode: color-dodge;
+  z-index: 2;
+}
+
+.destination-ambient-tint.is-active {
+  opacity: 0.35;
+}
+
+/* Cloud Formations - Multiple Layers Drifting Left-to-Right with Parallax */
+.cloud-layer {
+  position: absolute;
+  top: 0;
+  left: -2560px;
+  width: 5120px;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Back Dense Billowing Cloud Formation (Slow Parallax Drift: 110s) */
+.cloud-layer-back {
+  background: url('/images/clouds/clouds-drift-back.png') repeat-x center top;
+  background-size: 2560px 100%;
+  opacity: 0.88;
+  z-index: 3;
+  animation: driftCloudsLeftToRight 110s linear infinite;
+}
+
+/* Front Smoky Mist & Atmospheric Fog Ribbon (Faster Parallax Drift: 75s) */
+.cloud-layer-front {
+  background: url('/images/clouds/clouds-drift-front.png') repeat-x center 40%;
+  background-size: 2560px 100%;
+  opacity: 0.72;
+  z-index: 4;
+  animation: driftCloudsLeftToRight 75s linear infinite;
+}
+
+/* Soft Ambient Fog Breathing */
+.cloud-layer-ambient-mist {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(100, 115, 135, 0.15) 0%,
+    transparent 70%
+  );
+  z-index: 5;
+  animation: mistBreathe 14s ease-in-out infinite alternate;
+}
+
+/* Seamless Continuous Drift from Left to Right */
+@keyframes driftCloudsLeftToRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(2560px, 0, 0);
+  }
+}
+
+@keyframes mistBreathe {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* Dark Cinematic Vignette & Center Lighting Contrast */
+.cinematic-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(8, 10, 16, 0.2) 0%,
+    rgba(8, 10, 16, 0.6) 65%,
+    rgba(5, 7, 12, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cinematic-bg-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 10, 16, 0.65) 0%,
+    rgba(8, 10, 16, 0.1) 25%,
+    rgba(8, 10, 16, 0.15) 70%,
+    rgba(6, 8, 14, 0.88) 100%
+  );
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* 3. 3D Perspective Carousel Stage */
+.perspective-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  perspective: 1250px;
+  perspective-origin: 50% 50%;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.perspective-carousel-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  height: clamp(370px, 64svh, 500px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* 4. Perspective Card Base Styles */
+.perspective-card {
+  position: absolute;
+  width: clamp(230px, 21vw, 305px);
+  height: clamp(330px, 55svh, 450px);
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transition: transform 1000ms cubic-bezier(0.25, 1, 0.35, 1),
+              opacity 1000ms cubic-bezier(0.25, 1, 0.35, 1),
+              filter 1000ms cubic-bezier(0.25, 1, 0.35, 1);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.perspective-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -15px rgba(13, 27, 42, 0.78), 0 0 25px rgba(13, 27, 42, 0.35);
+  border: 1px solid rgba(217, 183, 126, 0.24);
+}
+
+.card-media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.card-lighting-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.2) 40%,
+    rgba(0, 0, 0, 0.75) 85%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+/* 5. 3D Perspective Transformations by Position */
+
+/* Position 0: The Center Card (Large, Facing Forward, Clear, Focused) */
+.perspective-card.pos-0 {
+  transform: translate3d(0, 0, 100px) scale(1.08) rotateY(0deg);
+  z-index: 10;
+  opacity: 1;
+  filter: brightness(1);
+  cursor: default;
+}
+
+.perspective-card.pos-0 .perspective-card-inner {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.88), 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Position -1: Immediate Left Card (Slight 3D Rotation to Right, Behind Center) */
+.perspective-card.pos--1 {
+  transform: translate3d(-250px, 0, -50px) scale(0.88) rotateY(26deg);
+  z-index: 7;
+  opacity: 0.88;
+  filter: brightness(0.75);
+}
+
+/* Position -2: Far Left Card (Further 3D Rotation, Receding Further) */
+.perspective-card.pos--2 {
+  transform: translate3d(-460px, 0, -170px) scale(0.75) rotateY(40deg);
+  z-index: 4;
+  opacity: 0.65;
+  filter: brightness(0.52);
+}
+
+/* Position +1: Immediate Right Card (Slight 3D Rotation to Left, Behind Center) */
+.perspective-card.pos-1 {
+  transform: translate3d(250px, 0, -50px) scale(0.88) rotateY(-26deg);
+  z-index: 7;
+  opacity: 0.88;
+  filter: brightness(0.75);
+}
+
+/* Position +2: Far Right Card (Further 3D Rotation, Receding Further) */
+.perspective-card.pos-2 {
+  transform: translate3d(460px, 0, -170px) scale(0.75) rotateY(-40deg);
+  z-index: 4;
+  opacity: 0.65;
+  filter: brightness(0.52);
+}
+
+/* Hidden Cards beyond visible range */
+.perspective-card.pos--3,
+.perspective-card.pos--4 {
+  transform: translate3d(-640px, 0, -280px) scale(0.6) rotateY(50deg);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.perspective-card.pos-3,
+.perspective-card.pos-4 {
+  transform: translate3d(640px, 0, -280px) scale(0.6) rotateY(-50deg);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.perspective-card.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Side Card Click Hint on Hover */
+.side-card-click-hint {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+
+.perspective-card.is-side-card:hover .side-card-click-hint {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.perspective-card.is-side-card:hover {
+  filter: brightness(0.88);
+}
+
+/* 6. Center Card Content (Typography matching reference screenshots) */
+.center-card-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 24px;
+  z-index: 5;
+  pointer-events: none;
+  animation: fadeInCardContent 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInCardContent {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-subtitle-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 6px;
+}
+
+.card-destination-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  margin: 0;
+}
+
+.card-title-separator {
+  width: 38px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.75);
+  margin: 12px auto;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.card-destination-tagline {
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.45;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  max-width: 250px;
+  margin: 0;
+}
+
+/* 7. Subtle Navigation Arrow Controls */
+.carousel-controls-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(15, 34, 57, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  outline: none;
+}
+
+.carousel-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-50%) scale(1.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-nav-btn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.carousel-nav-btn.prev-btn {
+  left: clamp(16px, 3.8vw, 54px);
+}
+
+.carousel-nav-btn.next-btn {
+  right: clamp(16px, 3.8vw, 54px);
+}
+
+.nav-arrow-icon {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .perspective-card {
+    width: 290px;
+    height: 450px;
+  }
+
+  .perspective-card.pos--1 {
+    transform: translate3d(-215px, 0, -45px) scale(0.88) rotateY(24deg);
+  }
+
+  .perspective-card.pos--2 {
+    transform: translate3d(-390px, 0, -150px) scale(0.75) rotateY(38deg);
+  }
+
+  .perspective-card.pos-1 {
+    transform: translate3d(215px, 0, -45px) scale(0.88) rotateY(-24deg);
+  }
+
+  .perspective-card.pos-2 {
+    transform: translate3d(390px, 0, -150px) scale(0.75) rotateY(-38deg);
+  }
+}
+
+@media (max-width: 992px) {
+  .perspective-carousel-wrapper {
+    padding: 16px 0;
+  }
+
+  .perspective-carousel-stage {
+    height: clamp(350px, 58svh, 450px);
+  }
+
+  .perspective-card {
+    width: clamp(220px, 30vw, 260px);
+    height: clamp(310px, 50svh, 400px);
+  }
+
+  .perspective-card.pos--1 {
+    transform: translate3d(-180px, 0, -40px) scale(0.86) rotateY(22deg);
+  }
+
+  .perspective-card.pos--2 {
+    transform: translate3d(-320px, 0, -130px) scale(0.72) rotateY(34deg);
+  }
+
+  .perspective-card.pos-1 {
+    transform: translate3d(180px, 0, -40px) scale(0.86) rotateY(-22deg);
+  }
+
+  .perspective-card.pos-2 {
+    transform: translate3d(320px, 0, -130px) scale(0.72) rotateY(-34deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .destination-hero-3d-section {
+    height: calc(100svh - var(--header-height, 102px));
+    min-height: 460px;
+  }
+
+  .perspective-carousel-wrapper {
+    padding: 12px 0;
+  }
+
+  .perspective-carousel-stage {
+    height: clamp(320px, 54svh, 410px);
+  }
+
+  .perspective-card {
+    width: 230px;
+    height: clamp(290px, 48svh, 360px);
+  }
+
+  /* On mobile: Hide far side cards (pos -2, +2) and show only center + subtle side edges */
+  .perspective-card.pos--2,
+  .perspective-card.pos-2 {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .perspective-card.pos--1 {
+    transform: translate3d(-140px, 0, -40px) scale(0.85) rotateY(20deg);
+    opacity: 0.6;
+  }
+
+  .perspective-card.pos-1 {
+    transform: translate3d(140px, 0, -40px) scale(0.85) rotateY(-20deg);
+    opacity: 0.6;
+  }
+
+  .card-destination-title {
+    font-size: 24px;
+  }
+
+  .card-destination-tagline {
+    font-size: 13px;
+  }
+
+  .carousel-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

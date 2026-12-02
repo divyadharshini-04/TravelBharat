@@ -1,0 +1,32 @@
+/* Experience Section Styles */
+.experiences-section {
+  background-color: var(--color-pale-orange, #FFF0E3);
+  background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22 0 L44 22 L22 44 L0 22 Z' fill='none' stroke='%23E85B24' stroke-width='0.9' stroke-opacity='0.04'/%3E%3Ccircle cx='22' cy='22' r='5' fill='none' stroke='%23E85B24' stroke-width='0.8' stroke-opacity='0.04'/%3E%3C/svg%3E");
+  border-bottom: 1px solid var(--border-light);
+}
+
+.experiences-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.experiences-bottom-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+@media (max-width: 1024px) {
+  .experiences-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .experiences-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

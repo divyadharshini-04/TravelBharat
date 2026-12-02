@@ -1,0 +1,236 @@
+/* Saved Destinations Drawer Styles */
+.saved-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 34, 57, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2500;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.saved-drawer-panel {
+  width: 90%;
+  max-width: 420px;
+  height: 100%;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  animation: slideLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saved-drawer-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.saved-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-heart-icon {
+  color: var(--primary);
+  fill: var(--primary);
+}
+
+.saved-drawer-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--secondary);
+}
+
+.saved-count-pill {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.close-drawer-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-alt);
+  color: var(--text-main);
+  transition: all var(--transition-fast);
+}
+
+.close-drawer-icon:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.saved-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Empty State */
+.empty-saved-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-saved-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-page);
+  color: var(--border-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px auto;
+}
+
+.empty-saved-state h4 {
+  font-size: 1.2rem;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+.empty-saved-state p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.start-exploring-btn {
+  width: 100%;
+}
+
+/* Saved Items List */
+.saved-actions-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.saved-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.clear-all-saved-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #DC2626;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.clear-all-saved-btn:hover {
+  background-color: #FEE2E2;
+}
+
+.saved-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-destination-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: #FFFFFF;
+  transition: all var(--transition-fast);
+}
+
+.saved-destination-card:hover {
+  border-color: var(--border-mid);
+  box-shadow: var(--shadow-sm);
+}
+
+.saved-card-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.saved-card-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.saved-card-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-card-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.saved-category-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--primary-light);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+}
+
+.remove-saved-item-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--text-light);
+  transition: all var(--transition-fast);
+}
+
+.remove-saved-item-btn:hover {
+  color: #DC2626;
+  background-color: #FEE2E2;
+}
+
+/* Footer CTA */
+.saved-drawer-footer {
+  padding: 18px 24px;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-page);
+}
+
+.plan-with-saved-btn {
+  width: 100%;
+}

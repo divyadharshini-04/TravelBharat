@@ -1,0 +1,291 @@
+/* ==========================================================================
+   CINEMATIC STATE HERO STYLES
+   Visual reference: Full-screen cinematic destination opening from video
+   - 100vh dramatic landscape background
+   - Moving clouds/mist atmospheric effect
+   - Large centred uppercase state title
+   - Small "INDIA" country label above
+   - Horizontal travel search bar below
+   - Full responsiveness
+   ========================================================================== */
+
+.cinematic-state-hero-root {
+  position: relative;
+  min-height: calc(100svh - var(--header-height, 102px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #040910;
+  color: #FFFFFF;
+  padding: 28px 0 80px 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   BACKGROUND MEDIA & ATMOSPHERIC LAYERS
+   ========================================================================== */
+.hero-media-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88) contrast(1.05);
+}
+
+/* Atmospheric Moving Mist / Clouds */
+.atmospheric-mist-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: mistPulse 14s ease-in-out infinite alternate;
+}
+
+@keyframes mistPulse {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08) translateY(-15px);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.02) translateY(-8px);
+    opacity: 0.45;
+  }
+}
+
+/* Vignette Gradients for Contrast */
+.hero-vignette-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(3, 8, 16, 0.85) 0%, rgba(3, 8, 16, 0.4) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-vignette-center {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(3, 8, 16, 0.35) 0%, rgba(3, 8, 16, 0.65) 100%);
+  pointer-events: none;
+}
+
+.hero-vignette-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 240px;
+  background: linear-gradient(0deg, rgba(3, 8, 16, 0.95) 0%, rgba(3, 8, 16, 0.6) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CENTERED CONTENT WRAPPER
+   ========================================================================== */
+.hero-center-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 20px 24px;
+}
+
+.hero-title-search-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Small Country Label Above State Name */
+.hero-country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.badge-line {
+  display: inline-block;
+  width: 38px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #FBBF24);
+}
+
+.hero-country-badge .badge-line:last-child {
+  background: linear-gradient(90deg, #FBBF24, transparent);
+}
+
+.badge-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #FBBF24;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* State Heading */
+.hero-state-title {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #FFFFFF;
+  margin: 0 0 12px 0;
+  font-family: var(--font-heading);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  letter-spacing: -0.02em;
+}
+
+/* State Tagline / Intro */
+.hero-state-tagline {
+  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+  color: #E2E8F0;
+  max-width: 640px;
+  margin: 0 auto 30px auto;
+  font-weight: 400;
+}
+
+/* Motion Wrapper for Search Bar */
+.hero-search-bar-motion-wrap {
+  width: 100%;
+}
+
+/* ==========================================================================
+   QUICK LOGISTICS BADGES & SCROLL INDICATOR
+   ========================================================================== */
+.hero-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 16px 0;
+}
+
+.hero-bottom-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero-state-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(8, 20, 34, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #E2E8F0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9999px;
+}
+
+.hero-type-badge {
+  background: rgba(212, 130, 40, 0.25);
+  border-color: rgba(212, 130, 40, 0.4);
+  color: #FCD34D;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge-icon {
+  color: #34D399;
+}
+
+.hero-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.hero-scroll-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-chevron {
+  animation: bounceDown 2s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cinematic-state-hero-root {
+    min-height: calc(100svh - var(--header-height, 102px));
+    padding: 28px 0 76px 0;
+  }
+
+  .hero-state-title {
+    font-size: clamp(2.4rem, 8vw, 3.8rem);
+  }
+
+  .hero-bottom-container {
+    justify-content: center;
+  }
+
+  .hero-scroll-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-state-tagline {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-state-badges {
+    justify-content: center;
+  }
+}

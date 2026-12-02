@@ -1,0 +1,264 @@
+/* ==========================================================================
+   TRAVEL INFORMATION COMPONENT
+   ========================================================================== */
+
+.travel-info-section {
+  background-color: var(--bg-alt);
+  padding: var(--space-section) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.info-section-header {
+  max-width: 760px;
+  margin: 0 auto 45px auto;
+}
+
+.info-eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-hover);
+  margin-bottom: 10px;
+}
+
+.info-main-title {
+  font-size: clamp(1.8rem, 2.7vw, 2.35rem);
+  font-weight: 600;
+  color: var(--secondary);
+  margin: 0 0 10px 0;
+  letter-spacing: -0.015em;
+  font-family: var(--font-heading);
+}
+
+.info-subtitle {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0;
+}
+
+/* 4-Box Grid */
+.travel-info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.info-box-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card, 18px);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.info-box-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.info-icon-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md, 8px);
+  background: #FFF7ED;
+  color: var(--primary, #E85B24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.box-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+}
+
+.box-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0F2239;
+  margin: 0;
+}
+
+.season-highlight-pill {
+  display: inline-block;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+
+.box-text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0 0 16px 0;
+}
+
+.season-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.season-row {
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.transit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.transit-icon {
+  color: #FF7722;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.transit-item strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #0F172A;
+  margin-bottom: 2px;
+}
+
+.transit-item p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+/* Food Pills */
+.food-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.food-dish-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF7ED;
+  border: 1px solid #FFEDD5;
+  color: #9A3412;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
+.dish-icon {
+  color: #EA580C;
+}
+
+/* Tips checklist */
+.tips-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tips-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.check-icon {
+  color: #10B981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Nearby Circuits Bar */
+.nearby-circuits-bar {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nearby-label-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.nearby-pin {
+  color: #FF7722;
+}
+
+.nearby-links-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nearby-dest-tag {
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 9999px;
+}
+
+.nearby-plan-cta {
+  padding: 9px 18px;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .travel-info-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nearby-circuits-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

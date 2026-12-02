@@ -1,0 +1,92 @@
+/* Explore India Section Styles */
+.explore-india-section {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-header-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.explore-header-cta {
+  flex-shrink: 0;
+}
+
+.explore-category-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 32px;
+  scrollbar-width: thin;
+}
+
+.explore-cat-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.explore-cat-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.explore-cat-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(255, 119, 34, 0.25);
+}
+
+.explore-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 20px 28px;
+  border-radius: var(--radius-lg);
+  margin-top: 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.explore-bottom-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.sparkle-gold {
+  color: #F59E0B;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .section-header-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .explore-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
